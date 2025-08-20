@@ -1,0 +1,37 @@
+---- V1__users_lists.sql
+--CREATE TABLE app_user (
+--  id          BIGSERIAL PRIMARY KEY,
+--  username    VARCHAR(64) UNIQUE NOT NULL,
+--  password    VARCHAR(255)      NOT NULL,  -- храним хэш
+--  created_at  TIMESTAMPTZ DEFAULT now()
+--);
+--
+--CREATE TABLE word_list (
+--  id          BIGSERIAL PRIMARY KEY,
+--  user_id     BIGINT NOT NULL REFERENCES app_user(id) ON DELETE CASCADE,
+--  name        VARCHAR(100) NOT NULL,
+--  created_at  TIMESTAMPTZ DEFAULT now(),
+--  CONSTRAINT word_list_user_name_uniq UNIQUE(user_id, name)
+--);
+--
+--CREATE TABLE word_list_item (
+--  id          BIGSERIAL PRIMARY KEY,
+--  list_id     BIGINT NOT NULL REFERENCES word_list(id) ON DELETE CASCADE,
+--  word_id     BIGINT NOT NULL REFERENCES camb_words(id) ON DELETE CASCADE,
+--  occurrences INT    NOT NULL DEFAULT 1,
+--  added_at    TIMESTAMPTZ DEFAULT now(),
+--  CONSTRAINT word_list_item_unq UNIQUE(list_id, word_id)
+--);
+--
+---- быстрые запросы по слову/уровню
+--CREATE INDEX camb_words_level_idx ON camb_words(level);
+--CREATE INDEX camb_words_word_lower_idx ON camb_words((lower(word)));
+--
+---- НОРМАЛИЗОВАННЫЕ ФОРМЫ ДЛЯ ПОИСКА (разбор текста → база)
+--CREATE TABLE camb_word_forms (
+--  id      BIGSERIAL PRIMARY KEY,
+--  word_id BIGINT NOT NULL REFERENCES camb_words(id) ON DELETE CASCADE,
+--  form    VARCHAR(128) NOT NULL
+--);
+--CREATE UNIQUE INDEX camb_word_forms_unq ON camb_word_forms(word_id, lower(form));
+--CREATE INDEX camb_word_forms_form_idx ON camb_word_forms((lower(form)));
